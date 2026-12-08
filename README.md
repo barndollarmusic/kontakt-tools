@@ -1,7 +1,8 @@
 # kontakt-tools
 
-Useful Kontakt scripts for building virtual orchestra templates. These are multiscripts, which work
-even with locked Kontakt libraries.
+Useful Kontakt scripts for building virtual orchestra templates. The first two are multiscripts,
+which work even with locked Kontakt libraries. The **Sample Menu Maker** is an automated tool for
+quickly generating Kontakt instruments to play a “menu” of samples from an audio file sample pack.
 
 ## Transpose Range
 
@@ -22,6 +23,15 @@ for example.
 
 ![Screenshot of CC Split to Keyswitch](images/cc_split.png)
 
+## Sample Menu Maker
+
+A **Kontakt Full 7.6+** tool for quickly generating “sample menu” NKI instruments out of folders of
+WAV or AIFF audio files (with each sample mapped to a separate MIDI note).
+
+🔗 **GET IT HERE**: [Sample Menu Maker](sample-menu-maker/README.md)
+
+![Overview screenshots of Sample Menu Maker](images/k8_sample_menu_maker_overview.png)
+
 ## License
 
-These scripts are all free to use, modify, and share, released under the [MIT License](LICENSE).
+These tools are all free to use, modify, and share, released under the [MIT License](LICENSE).
