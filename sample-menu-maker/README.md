@@ -1,28 +1,29 @@
 # Sample Menu Maker
 
-A Kontakt Full 8.14.1+ tool for quickly generating “sample menu” NKI instruments out of folders of
-WAV or AIFF audio files (with each sample mapped to a separate MIDI note).
+A **Kontakt Full 7.6+** automated tool for quickly generating “sample menu” NKI instruments out of
+folders of WAV or AIFF audio files (with each sample mapped to a separate MIDI note).
 
 Adds a few default conveniences like support for quickly identifying the audio file that corresponds
 to the last sample you played, waveform visualization, ability to adjust pitch (coarse/fine,
 including MIDI CC automation), and GUI controls for common parameters like attack, release, and
 velocity sensitivity.
 
-![Screenshot of Sample Menu Maker Instrument](../images/k8_sample_menu_maker.png)
+![Overview screenshots of Sample Menu Maker](../images/k8_sample_menu_maker_overview.png)
 
 ## Prerequisites
 
-* Requires **Kontakt Full 8.14.1** or above.
+* Requires **Kontakt Full 7.6** or higher.
 * This tool does NOT work with the free Kontakt Player.
-* In the Kontakt menu at the top left, turn on **Options > Developer > Enable developer features**.
+* In Kontakt Options (under the main Kontakt menu in Kontakt 8+; it has moved around in previous
+  versions), turn on **Developer > Enable developer features**.
 * Download the
   [latest Sample Menu Maker release](https://github.com/barndollarmusic/kontakt-tools/releases/latest/download/sample-menu-maker.zip).
-* Extract that downloaded ZIP file somewhere on your computer.
+* Extract that downloaded ZIP file somewhere you can find on your computer.
 
 ## How to Make Sample Menu NKI Instruments
 
-1. In Kontakt, use the main Kontakt dropdown menu and select
-   **Run Lua script...**.
+1. Use the main Kontakt dropdown menu (for Kontakt 8+) or File menu or Load/Save disk menu (for
+   older Kontakt 7 versions) to select **Run Lua script...**.
 2. Select `maker.lua` from your extracted `sample-menu-maker` folder.
 3. Select the source folder containing your audio file samples.
 4. Select the folder in which you want to save the generated Kontakt NKI instrument(s). This can be
@@ -32,12 +33,12 @@ velocity sensitivity.
 
 ## Sample Mapping
 
-* Samples are sorted alphanumerically (just like Finder and Explorer).
+* Samples are sorted approximately like Finder and Explorer sort files in English locales.
 * Samples are mapped chromatically, by default starting at MIDI note 36 (which Kontakt labels C1)
   two octaves below middle C.
-* If there are too many samples to fit within the standard 88-key piano range, the starting note
-  will be lowered as needed.
-* If there are more than 88 audio files in your source sample directory, this Lua script will split
+* If there are between 74 and 88 audio sample files, that starting note will be lowered so that
+  everything fits within the standard 88-key piano range.
+* If there are 89 or more audio files in the source sample directory, this Lua script will split
   them up into 2+ NKI instruments.
 * The generated Kontakt instrument(s) reference the sample audio files by absolute paths (so if you
   move those source samples, they will stop working).

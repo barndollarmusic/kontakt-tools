@@ -214,6 +214,74 @@ function TestFilenameSort:test_alphabetical_order()
     })
 end
 
+function TestFilenameSort:test_punctuation_order()
+    local samples = {
+        "Kick#1.wav",
+        "Kick.1.wav",
+        "Kick-1.wav",
+        "Kick_1.wav",
+        "Kick 1.wav",
+        "Kick(1).wav",
+    }
+
+    table.sort(samples, menu.compare_filenames)
+
+    lu.assertEquals(samples, {
+        "Kick 1.wav",
+        "Kick_1.wav",
+        "Kick-1.wav",
+        "Kick.1.wav",
+        "Kick(1).wav",
+        "Kick#1.wav",
+    })
+end
+
+function TestFilenameSort:test_punctuation_and_digits()
+    local samples = {
+        "Kick2.wav",
+        "Kick_10.wav",
+        "KickA.wav",
+        "Kick_2.wav",
+        "Kick10.wav",
+        "Kick#2.wav",
+    }
+
+    table.sort(samples, menu.compare_filenames)
+
+    lu.assertEquals(samples, {
+        "Kick_2.wav",
+        "Kick_10.wav",
+        "Kick#2.wav",
+        "Kick2.wav",
+        "Kick10.wav",
+        "KickA.wav",
+    })
+end
+
+function TestFilenameSort:test_musical_pitch_names()
+    local samples = {
+        "Bass_G#_120.wav",
+        "Bass_C#_120.wav",
+        "Bass_C_120.wav",
+        "Bass_A#_120.wav",
+        "Bass_A_120.wav",
+        "Bass_B_120.wav",
+        "Bass_G_120.wav",
+    }
+
+    table.sort(samples, menu.compare_filenames)
+
+    lu.assertEquals(samples, {
+        "Bass_A_120.wav",
+        "Bass_A#_120.wav",
+        "Bass_B_120.wav",
+        "Bass_C_120.wav",
+        "Bass_C#_120.wav",
+        "Bass_G_120.wav",
+        "Bass_G#_120.wav",
+    })
+end
+
 function TestFilenameSort:test_comparator_consistency()
     local names = {
         "",

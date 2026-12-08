@@ -31,9 +31,27 @@ end
 -- Finder/Explorer-Like Filename Sorting
 --------------------------------------------------------------------------------
 
--- Compares filenames like Finder and Explorer sort them (case-insensitive, with
--- special handling for corresponding runs of numeric digits); returns `true` if
--- `a` should sort before `b`.
+-- Approximate English Unicode collation for printable ASCII.
+-- Inspired by Finder-style filename sorting.
+local COLLATION_ORDER =
+    [=[ _-,;:!?.'"()[]{}@*/\&#%`^+<=>|~$0123456789abcdefghijklmnopqrstuvwxyz]=]
+
+local COLLATION_WEIGHTS = {}
+
+for i = 1, #COLLATION_ORDER do
+    COLLATION_WEIGHTS[COLLATION_ORDER:sub(i, i)] = i
+end
+
+local function collation_weight(char)
+    return COLLATION_WEIGHTS[char]
+        or (#COLLATION_ORDER + char:byte())
+end
+
+-- Compares filenames approximately like Finder and Explorer sort them
+-- (case-insensitive, with special handling for corresponding runs of numeric
+-- digits and English locale aware conventions for sorting special ASCII
+-- characters in a Unicode collation sort of way); returns `true` if `a` should
+-- sort before `b`.
 function M.compare_filenames(a, b)
     local original_a, original_b = a, b
     a, b = a:lower(), b:lower()
@@ -62,7 +80,8 @@ function M.compare_filenames(a, b)
             j = j + #br
         else
             if ac ~= bc then
-                return ac:byte() < bc:byte()
+                return collation_weight(ac)
+                    < collation_weight(bc)
             end
 
             i = i + 1
@@ -74,7 +93,15 @@ function M.compare_filenames(a, b)
     if j <= #b then return true end
 
     -- Deterministic tie-breaker.
-    return original_a < original_b
+    for k = 1, math.min(#original_a, #original_b) do
+        local ab, bb = original_a:byte(k), original_b:byte(k)
+
+        if ab ~= bb then
+            return ab < bb
+        end
+    end
+
+    return #original_a < #original_b
 end
 
 

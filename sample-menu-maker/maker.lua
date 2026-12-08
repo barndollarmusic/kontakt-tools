@@ -1,5 +1,5 @@
 -- Kontakt Sample Menu Builder
--- Requires full Kontakt 8.14.1 or above with developer features enabled (via Kontakt > Options).
+-- Requires full Kontakt 7.6 or above with developer features enabled.
 
 local dialogs = require("dialogs")
 local menu = require("sample_menu")
